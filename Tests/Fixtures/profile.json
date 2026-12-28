@@ -1,0 +1,12 @@
+{
+  "namespace": "Google.Sheets",
+  "module": "Google Sheets",
+  "root": "/v4",
+  "spelling": {"verb": ":"},
+  "steps": {
+    "/v4/spreadsheets/{spreadsheetId}": "spreadsheet",
+    "/v4/spreadsheets/{spreadsheetId}/developerMetadata/{metadataId}": "metadata",
+    "/v4/spreadsheets/{spreadsheetId}/sheets/{sheetId}": "sheet",
+    "/v4/spreadsheets/{spreadsheetId}/values/{range}": "range"
+  }
+}
