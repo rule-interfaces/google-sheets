@@ -17,7 +17,7 @@
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://sheets.googleapis.com")
-            Self.record("Google.Sheets.client(access:origin:over:)", expected: 8) {
+            Self.record("Google.Sheets.client(access:origin:over:)", expected: 11) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Google.Sheets.client(access: access, origin: origin, over: network))
                 } catch {}
