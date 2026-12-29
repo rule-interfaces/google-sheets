@@ -46,7 +46,7 @@ extension `Google.Sheets.Values Tests` {
     @Test
     func `a mask of two paths is made and sent with the package's one import`() throws {
         let mask = try #require(Google.ProtocolBuffers.FieldMask(jsonPaths: ["title", "gridProperties"]))
-        let fields = Coder.Text(mask)
+        let fields = try Coder.Text(mask)
         #expect(fields.text == "title,gridProperties")
         let update = Google.Sheets.UpdateNamedRangeRequest(fields: fields)
         let again = try Google.Sheets.UpdateNamedRangeRequest.coder.parse(json: try Google.Sheets.UpdateNamedRangeRequest.coder.json(update))
