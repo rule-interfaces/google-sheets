@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_Sheets_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -12,9 +15,14 @@ extension GoogleSheetsContracts.API.Spreadsheets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct DeveloperMetadata: DeveloperMetadata.Interface, Sendable {
         public protocol Interface {
-            func get(spreadsheetId: String, metadataId: Int32) async throws(Google.Sheets.Failure) -> Google.Sheets.DeveloperMetadata
+            func get(
+                spreadsheetId: String,
+                metadataId: Int32,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request.GetQuery
+            ) async throws(Google.Sheets.Failure) -> Google.Sheets.DeveloperMetadata
             func search(
                 spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request.SearchQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request.Search
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.SearchDeveloperMetadataResponse
         }
@@ -31,6 +39,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Get: HTTP.Ope
         \.spreadsheetId
         "developerMetadata"
         \.metadataId
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request.GetQuery.self)
     }
 }
 
@@ -41,12 +50,35 @@ extension GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Search: HTTP.
         "v4/spreadsheets"
         \.spreadsheetId
         "developerMetadata:search"
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request.SearchQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request.Search.self)
     }
 }
 
 extension GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata {
     public enum Request {}
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SearchQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request {

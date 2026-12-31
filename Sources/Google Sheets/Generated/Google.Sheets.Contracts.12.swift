@@ -13,7 +13,11 @@ extension Google.Sheets.Path.Spreadsheet {
 }
 
 extension Google.Sheets.Path.Spreadsheet.Metadata {
-    public func get() async throws(Google.Sheets.Failure) -> Google.Sheets.DeveloperMetadata {
-        try await self.contract.spreadsheets.developerMetadata.get(spreadsheetId: self.spreadsheetId, metadataId: self.metadataId)
+    public func get(fields: String? = nil) async throws(Google.Sheets.Failure) -> Google.Sheets.DeveloperMetadata {
+        try await self.contract.spreadsheets.developerMetadata.get(
+            spreadsheetId: self.spreadsheetId,
+            metadataId: self.metadataId,
+            GoogleSheetsContracts.API.Spreadsheets.DeveloperMetadata.Request.GetQuery(fields: fields)
+        )
     }
 }

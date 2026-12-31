@@ -38,10 +38,7 @@
                 }
 
             let reply = try await Google.Sheets.Path(Google.Sheets.API(over: client)).spreadsheet("s").range("A1:C1")
-                .replace(
-                    .init(valueInputOption: .raw),
-                    .init(values: [["Total", 12.5, true]])
-                )
+                .replace(valueInputOption: .raw, values: [["Total", 12.5, true]])
 
             #expect(reply.updatedCells == 3)
             #expect(asked.withLock { $0.count } == 1)

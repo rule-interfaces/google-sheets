@@ -12,6 +12,7 @@ extension Google.Sheets.Path {
 
 extension Google.Sheets.Path.Spreadsheets {
     public func create(
+        fields: String? = nil,
         comments: [Google.Sheets.CommentThread]? = nil,
         commentsViewMode: GoogleSheetsContracts.API.Spreadsheets.Request.Create.CommentsViewMode? = nil,
         dataSourceSchedules: [Google.Sheets.DataSourceRefreshSchedule]? = nil,
@@ -24,6 +25,7 @@ extension Google.Sheets.Path.Spreadsheets {
         spreadsheetUrl: String? = nil
     ) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet {
         try await self.contract.spreadsheets.create(
+            GoogleSheetsContracts.API.Spreadsheets.Request.CreateQuery(fields: fields),
             GoogleSheetsContracts.API.Spreadsheets.Request.Create(
                 comments: comments,
                 commentsViewMode: commentsViewMode,

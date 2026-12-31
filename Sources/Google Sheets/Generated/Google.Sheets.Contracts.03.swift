@@ -22,13 +22,20 @@ extension GoogleSheetsContracts.API.Spreadsheets {
                 _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.Append
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.AppendValuesResponse
-            func clear(spreadsheetId: String, range: String, _ request: JSON) async throws(Google.Sheets.Failure) -> Google.Sheets.ClearValuesResponse
+            func clear(
+                spreadsheetId: String,
+                range: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ClearQuery,
+                _ request: JSON
+            ) async throws(Google.Sheets.Failure) -> Google.Sheets.ClearValuesResponse
             func batchClear(
                 spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClearQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClear
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchClearValuesResponse
             func batchClearByDataFilter(
                 spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClearByDataFilterQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClearByDataFilter
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchClearValuesByDataFilterResponse
             func batchGet(
@@ -37,14 +44,17 @@ extension GoogleSheetsContracts.API.Spreadsheets {
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchGetValuesResponse
             func batchGetByDataFilter(
                 spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetByDataFilterQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetByDataFilter
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchGetValuesByDataFilterResponse
             func batchUpdate(
                 spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdateQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdate
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchUpdateValuesResponse
             func batchUpdateByDataFilter(
                 spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdateByDataFilterQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdateByDataFilter
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchUpdateValuesByDataFilterResponse
             func get(spreadsheetId: String, range: String, _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery) async throws(Google.Sheets.Failure) -> Google.Sheets.ValueRange
@@ -80,6 +90,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.BatchClear: HTTP.Operati
         "v4/spreadsheets"
         \.spreadsheetId
         "values:batchClear"
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClearQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClear.self)
     }
 }
@@ -91,6 +102,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.BatchClearByDataFilter: 
         "v4/spreadsheets"
         \.spreadsheetId
         "values:batchClearByDataFilter"
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClearByDataFilterQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchClearByDataFilter.self)
     }
 }
@@ -113,6 +125,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.BatchGetByDataFilter: HT
         "v4/spreadsheets"
         \.spreadsheetId
         "values:batchGetByDataFilter"
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetByDataFilterQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetByDataFilter.self)
     }
 }
@@ -124,6 +137,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.BatchUpdate: HTTP.Operat
         "v4/spreadsheets"
         \.spreadsheetId
         "values:batchUpdate"
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdateQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdate.self)
     }
 }
@@ -135,6 +149,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.BatchUpdateByDataFilter:
         "v4/spreadsheets"
         \.spreadsheetId
         "values:batchUpdateByDataFilter"
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdateByDataFilterQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchUpdateByDataFilter.self)
     }
 }
@@ -147,6 +162,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Clear: HTTP.Operation {
         \.spreadsheetId
         "values"
         HTTP.Segment.Value<String>(ending: ":clear")
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Values.Request.ClearQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -193,19 +209,22 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
         public var responseValueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ResponseValueRenderOption?
         @Named("valueInputOption")
         public var valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ValueInputOption?
+        public var fields: String?
 
         public init(
             includeValuesInResponse: Bool? = nil,
             insertDataOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.InsertDataOption? = nil,
             responseDateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ResponseDateTimeRenderOption? = nil,
             responseValueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ResponseValueRenderOption? = nil,
-            valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ValueInputOption? = nil
+            valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ValueInputOption? = nil,
+            fields: String? = nil
         ) {
             self.includeValuesInResponse = includeValuesInResponse
             self.insertDataOption = insertDataOption
             self.responseDateTimeRenderOption = responseDateTimeRenderOption
             self.responseValueRenderOption = responseValueRenderOption
             self.valueInputOption = valueInputOption
+            self.fields = fields
         }
     }
 }
@@ -227,12 +246,34 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
 }
 
 extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchClearQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BatchClear: Hashable, Sendable, JSON.Coded {
         public var ranges: [String]?
 
         public init(ranges: [String]? = nil) {
             self.ranges = ranges
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchClearByDataFilterQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -259,17 +300,31 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
         public var ranges: [String]?
         @Named("valueRenderOption")
         public var valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetQuery.ValueRenderOption?
+        public var fields: String?
 
         public init(
             dateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetQuery.DateTimeRenderOption? = nil,
             majorDimension: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetQuery.MajorDimension? = nil,
             ranges: [String]? = nil,
-            valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetQuery.ValueRenderOption? = nil
+            valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.BatchGetQuery.ValueRenderOption? = nil,
+            fields: String? = nil
         ) {
             self.dateTimeRenderOption = dateTimeRenderOption
             self.majorDimension = majorDimension
             self.ranges = ranges
             self.valueRenderOption = valueRenderOption
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchGetByDataFilterQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -301,6 +356,17 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
 }
 
 extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchUpdateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BatchUpdate: Hashable, Sendable, JSON.Coded {
         public var data: [Google.Sheets.ValueRange]?
@@ -325,6 +391,17 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
             self.responseDateTimeRenderOption = responseDateTimeRenderOption
             self.responseValueRenderOption = responseValueRenderOption
             self.valueInputOption = valueInputOption
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchUpdateByDataFilterQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -360,6 +437,17 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
 
 extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct ClearQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("dateTimeRenderOption")
         public var dateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.DateTimeRenderOption?
@@ -367,15 +455,18 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
         public var majorDimension: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.MajorDimension?
         @Named("valueRenderOption")
         public var valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.ValueRenderOption?
+        public var fields: String?
 
         public init(
             dateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.DateTimeRenderOption? = nil,
             majorDimension: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.MajorDimension? = nil,
-            valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.ValueRenderOption? = nil
+            valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.ValueRenderOption? = nil,
+            fields: String? = nil
         ) {
             self.dateTimeRenderOption = dateTimeRenderOption
             self.majorDimension = majorDimension
             self.valueRenderOption = valueRenderOption
+            self.fields = fields
         }
     }
 }
@@ -391,17 +482,20 @@ extension GoogleSheetsContracts.API.Spreadsheets.Values.Request {
         public var responseValueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ResponseValueRenderOption?
         @Named("valueInputOption")
         public var valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ValueInputOption?
+        public var fields: String?
 
         public init(
             includeValuesInResponse: Bool? = nil,
             responseDateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ResponseDateTimeRenderOption? = nil,
             responseValueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ResponseValueRenderOption? = nil,
-            valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ValueInputOption? = nil
+            valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ValueInputOption? = nil,
+            fields: String? = nil
         ) {
             self.includeValuesInResponse = includeValuesInResponse
             self.responseDateTimeRenderOption = responseDateTimeRenderOption
             self.responseValueRenderOption = responseValueRenderOption
             self.valueInputOption = valueInputOption
+            self.fields = fields
         }
     }
 }

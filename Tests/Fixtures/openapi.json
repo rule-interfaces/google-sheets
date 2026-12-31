@@ -24,6 +24,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -71,6 +79,16 @@
       "post": {
         "description": "Creates a spreadsheet, returning the newly created spreadsheet.",
         "operationId": "sheets.spreadsheets.create",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -166,6 +184,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -220,6 +246,14 @@
             "in": "path",
             "description": "The spreadsheet to request.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -289,6 +323,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -333,6 +375,14 @@
             "in": "path",
             "description": "The ID of the spreadsheet to retrieve metadata from.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -399,6 +449,14 @@
             "in": "path",
             "description": "The ID of the spreadsheet containing the sheet to copy.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -525,6 +583,14 @@
                 "USER_ENTERED"
               ]
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -581,6 +647,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -634,6 +708,14 @@
             "in": "path",
             "description": "The ID of the spreadsheet to update.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -742,6 +824,14 @@
                 "FORMULA"
               ]
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -796,6 +886,14 @@
             "in": "path",
             "description": "The ID of the spreadsheet to retrieve data from.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -855,6 +953,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -908,6 +1014,14 @@
             "in": "path",
             "description": "The ID of the spreadsheet to update.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -973,6 +1087,14 @@
             "in": "path",
             "description": "The ID of the spreadsheet to update.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1078,6 +1200,14 @@
                 "UNFORMATTED_VALUE",
                 "FORMULA"
               ]
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -1188,6 +1318,14 @@
                 "RAW",
                 "USER_ENTERED"
               ]
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],

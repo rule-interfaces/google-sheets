@@ -15,32 +15,74 @@ extension Google.Sheets.Path.Spreadsheet {
 
 extension Google.Sheets.Path.Spreadsheet.Range {
     public func append(
-        _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery,
-        _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.Append
+        includeValuesInResponse: Bool? = nil,
+        insertDataOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.InsertDataOption? = nil,
+        responseDateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ResponseDateTimeRenderOption? = nil,
+        responseValueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ResponseValueRenderOption? = nil,
+        valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery.ValueInputOption? = nil,
+        fields: String? = nil,
+        majorDimension: GoogleSheetsContracts.API.Spreadsheets.Values.Request.Append.MajorDimension? = nil,
+        range: String? = nil,
+        values: [[JSON]]? = nil
     ) async throws(Google.Sheets.Failure) -> Google.Sheets.AppendValuesResponse {
-        try await self.contract.spreadsheets.values.append(spreadsheetId: self.spreadsheetId, range: self.range, query, request)
+        try await self.contract.spreadsheets.values.append(
+            spreadsheetId: self.spreadsheetId,
+            range: self.range,
+            GoogleSheetsContracts.API.Spreadsheets.Values.Request.AppendQuery(
+                includeValuesInResponse: includeValuesInResponse,
+                insertDataOption: insertDataOption,
+                responseDateTimeRenderOption: responseDateTimeRenderOption,
+                responseValueRenderOption: responseValueRenderOption,
+                valueInputOption: valueInputOption,
+                fields: fields
+            ),
+            GoogleSheetsContracts.API.Spreadsheets.Values.Request.Append(majorDimension: majorDimension, range: range, values: values)
+        )
     }
 
-    public func clear(_ request: JSON) async throws(Google.Sheets.Failure) -> Google.Sheets.ClearValuesResponse {
-        try await self.contract.spreadsheets.values.clear(spreadsheetId: self.spreadsheetId, range: self.range, request)
+    public func clear(_ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ClearQuery, _ request: JSON) async throws(Google.Sheets.Failure) -> Google.Sheets.ClearValuesResponse {
+        try await self.contract.spreadsheets.values.clear(spreadsheetId: self.spreadsheetId, range: self.range, query, request)
     }
 
     public func get(
         dateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.DateTimeRenderOption? = nil,
         majorDimension: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.MajorDimension? = nil,
-        valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.ValueRenderOption? = nil
+        valueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery.ValueRenderOption? = nil,
+        fields: String? = nil
     ) async throws(Google.Sheets.Failure) -> Google.Sheets.ValueRange {
         try await self.contract.spreadsheets.values.get(
             spreadsheetId: self.spreadsheetId,
             range: self.range,
-            GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery(dateTimeRenderOption: dateTimeRenderOption, majorDimension: majorDimension, valueRenderOption: valueRenderOption)
+            GoogleSheetsContracts.API.Spreadsheets.Values.Request.GetQuery(
+                dateTimeRenderOption: dateTimeRenderOption,
+                majorDimension: majorDimension,
+                valueRenderOption: valueRenderOption,
+                fields: fields
+            )
         )
     }
 
     public func replace(
-        _ query: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery,
-        _ request: GoogleSheetsContracts.API.Spreadsheets.Values.Request.Replace
+        includeValuesInResponse: Bool? = nil,
+        responseDateTimeRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ResponseDateTimeRenderOption? = nil,
+        responseValueRenderOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ResponseValueRenderOption? = nil,
+        valueInputOption: GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery.ValueInputOption? = nil,
+        fields: String? = nil,
+        majorDimension: GoogleSheetsContracts.API.Spreadsheets.Values.Request.Replace.MajorDimension? = nil,
+        range: String? = nil,
+        values: [[JSON]]? = nil
     ) async throws(Google.Sheets.Failure) -> Google.Sheets.UpdateValuesResponse {
-        try await self.contract.spreadsheets.values.replace(spreadsheetId: self.spreadsheetId, range: self.range, query, request)
+        try await self.contract.spreadsheets.values.replace(
+            spreadsheetId: self.spreadsheetId,
+            range: self.range,
+            GoogleSheetsContracts.API.Spreadsheets.Values.Request.ReplaceQuery(
+                includeValuesInResponse: includeValuesInResponse,
+                responseDateTimeRenderOption: responseDateTimeRenderOption,
+                responseValueRenderOption: responseValueRenderOption,
+                valueInputOption: valueInputOption,
+                fields: fields
+            ),
+            GoogleSheetsContracts.API.Spreadsheets.Values.Request.Replace(majorDimension: majorDimension, range: range, values: values)
+        )
     }
 }

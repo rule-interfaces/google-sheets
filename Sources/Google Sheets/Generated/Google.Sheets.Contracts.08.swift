@@ -13,6 +13,7 @@ extension Google.Sheets.Path {
 
 extension Google.Sheets.Path.Spreadsheet {
     public func batchUpdate(
+        fields: String? = nil,
         commentsViewMode: GoogleSheetsContracts.API.Spreadsheets.Request.BatchUpdate.CommentsViewMode? = nil,
         includeSpreadsheetInResponse: Bool? = nil,
         requests: [Google.Sheets.Request]? = nil,
@@ -21,6 +22,7 @@ extension Google.Sheets.Path.Spreadsheet {
     ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchUpdateSpreadsheetResponse {
         try await self.contract.spreadsheets.batchUpdate(
             spreadsheetId: self.spreadsheetId,
+            GoogleSheetsContracts.API.Spreadsheets.Request.BatchUpdateQuery(fields: fields),
             GoogleSheetsContracts.API.Spreadsheets.Request.BatchUpdate(
                 commentsViewMode: commentsViewMode,
                 includeSpreadsheetInResponse: includeSpreadsheetInResponse,
@@ -35,7 +37,8 @@ extension Google.Sheets.Path.Spreadsheet {
         commentsViewMode: GoogleSheetsContracts.API.Spreadsheets.Request.GetQuery.CommentsViewMode? = nil,
         excludeTablesInBandedRanges: Bool? = nil,
         includeGridData: Bool? = nil,
-        ranges: [String]? = nil
+        ranges: [String]? = nil,
+        fields: String? = nil
     ) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet {
         try await self.contract.spreadsheets.get(
             spreadsheetId: self.spreadsheetId,
@@ -43,12 +46,14 @@ extension Google.Sheets.Path.Spreadsheet {
                 commentsViewMode: commentsViewMode,
                 excludeTablesInBandedRanges: excludeTablesInBandedRanges,
                 includeGridData: includeGridData,
-                ranges: ranges
+                ranges: ranges,
+                fields: fields
             )
         )
     }
 
     public func getByDataFilter(
+        fields: String? = nil,
         commentsViewMode: GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilter.CommentsViewMode? = nil,
         dataFilters: [Google.Sheets.DataFilter]? = nil,
         excludeTablesInBandedRanges: Bool? = nil,
@@ -56,6 +61,7 @@ extension Google.Sheets.Path.Spreadsheet {
     ) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet {
         try await self.contract.spreadsheets.getByDataFilter(
             spreadsheetId: self.spreadsheetId,
+            GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilterQuery(fields: fields),
             GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilter(
                 commentsViewMode: commentsViewMode,
                 dataFilters: dataFilters,

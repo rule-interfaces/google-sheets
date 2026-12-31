@@ -13,10 +13,11 @@ extension Google.Sheets.Path.Spreadsheet {
 }
 
 extension Google.Sheets.Path.Spreadsheet.Sheet {
-    public func copyTo(destinationSpreadsheetId: String? = nil) async throws(Google.Sheets.Failure) -> Google.Sheets.SheetProperties {
+    public func copyTo(fields: String? = nil, destinationSpreadsheetId: String? = nil) async throws(Google.Sheets.Failure) -> Google.Sheets.SheetProperties {
         try await self.contract.spreadsheets.sheets.copyTo(
             spreadsheetId: self.spreadsheetId,
             sheetId: self.sheetId,
+            GoogleSheetsContracts.API.Spreadsheets.Sheets.Request.CopyToQuery(fields: fields),
             GoogleSheetsContracts.API.Spreadsheets.Sheets.Request.CopyTo(destinationSpreadsheetId: destinationSpreadsheetId)
         )
     }

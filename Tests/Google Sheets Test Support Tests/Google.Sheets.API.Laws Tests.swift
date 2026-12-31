@@ -7,12 +7,12 @@ import Testing
 extension `Google.Sheets.API.Laws Tests` {
     static let calls: [(call: Google.Sheets.API.Call, method: HTTP.Method, target: String)] = [
         (.spreadsheets(.get(.init(spreadsheetId: "s", .init()))), .get, "/v4/spreadsheets/s"),
-        (.spreadsheets(.batchUpdate(.init(spreadsheetId: "s", .init(requests: [])))), .post, "/v4/spreadsheets/s:batchUpdate"),
+        (.spreadsheets(.batchUpdate(.init(spreadsheetId: "s", .init(), .init(requests: [])))), .post, "/v4/spreadsheets/s:batchUpdate"),
         (.spreadsheets(.values(.get(.init(spreadsheetId: "s", range: "A1:B2", .init())))), .get, "/v4/spreadsheets/s/values/A1:B2"),
         (.spreadsheets(.values(.append(.init(spreadsheetId: "s", range: "A1:B2", .init(), .init())))), .post, "/v4/spreadsheets/s/values/A1:B2:append"),
-        (.spreadsheets(.values(.clear(.init(spreadsheetId: "s", range: "A1", .object([]))))), .post, "/v4/spreadsheets/s/values/A1:clear"),
+        (.spreadsheets(.values(.clear(.init(spreadsheetId: "s", range: "A1", .init(), .object([]))))), .post, "/v4/spreadsheets/s/values/A1:clear"),
         (.spreadsheets(.values(.batchGet(.init(spreadsheetId: "s", .init(ranges: ["A1", "B2"]))))), .get, "/v4/spreadsheets/s/values:batchGet?ranges=A1&ranges=B2"),
-        (.spreadsheets(.sheets(.copyTo(.init(spreadsheetId: "s", sheetId: 7, .init(destinationSpreadsheetId: "t"))))), .post, "/v4/spreadsheets/s/sheets/7:copyTo"),
+        (.spreadsheets(.sheets(.copyTo(.init(spreadsheetId: "s", sheetId: 7, .init(), .init(destinationSpreadsheetId: "t"))))), .post, "/v4/spreadsheets/s/sheets/7:copyTo"),
     ]
 
     @Test(arguments: calls)

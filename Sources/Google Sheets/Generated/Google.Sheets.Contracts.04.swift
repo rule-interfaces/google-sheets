@@ -21,10 +21,18 @@ extension GoogleSheetsContracts.API {
             var values: GoogleSheetsContracts.API.Spreadsheets.Values { get }
             func batchUpdate(
                 spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Request.BatchUpdateQuery,
                 _ request: GoogleSheetsContracts.API.Spreadsheets.Request.BatchUpdate
             ) async throws(Google.Sheets.Failure) -> Google.Sheets.BatchUpdateSpreadsheetResponse
-            func getByDataFilter(spreadsheetId: String, _ request: GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilter) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet
-            func create(_ request: GoogleSheetsContracts.API.Spreadsheets.Request.Create) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet
+            func getByDataFilter(
+                spreadsheetId: String,
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilterQuery,
+                _ request: GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilter
+            ) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet
+            func create(
+                _ query: GoogleSheetsContracts.API.Spreadsheets.Request.CreateQuery,
+                _ request: GoogleSheetsContracts.API.Spreadsheets.Request.Create
+            ) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet
             func get(spreadsheetId: String, _ query: GoogleSheetsContracts.API.Spreadsheets.Request.GetQuery) async throws(Google.Sheets.Failure) -> Google.Sheets.Spreadsheet
         }
     }
@@ -38,6 +46,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.BatchUpdate: HTTP.Operation {
         .post
         "v4/spreadsheets"
         HTTP.Segment.Value<String>(ending: ":batchUpdate")
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Request.BatchUpdateQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Request.BatchUpdate.self)
     }
 }
@@ -47,6 +56,7 @@ extension GoogleSheetsContracts.API.Spreadsheets.Create: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "v4/spreadsheets"
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Request.CreateQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Request.Create.self)
     }
 }
@@ -67,12 +77,24 @@ extension GoogleSheetsContracts.API.Spreadsheets.GetByDataFilter: HTTP.Operation
         .post
         "v4/spreadsheets"
         HTTP.Segment.Value<String>(ending: ":getByDataFilter")
+        HTTP.Query.form(GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilterQuery.self)
         HTTP.Body.json(GoogleSheetsContracts.API.Spreadsheets.Request.GetByDataFilter.self)
     }
 }
 
 extension GoogleSheetsContracts.API.Spreadsheets {
     public enum Request {}
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchUpdateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleSheetsContracts.API.Spreadsheets.Request {
@@ -100,6 +122,17 @@ extension GoogleSheetsContracts.API.Spreadsheets.Request {
             self.requests = requests
             self.responseIncludeGridData = responseIncludeGridData
             self.responseRanges = responseRanges
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -162,17 +195,31 @@ extension GoogleSheetsContracts.API.Spreadsheets.Request {
         @Named("includeGridData")
         public var includeGridData: Bool?
         public var ranges: [String]?
+        public var fields: String?
 
         public init(
             commentsViewMode: GoogleSheetsContracts.API.Spreadsheets.Request.GetQuery.CommentsViewMode? = nil,
             excludeTablesInBandedRanges: Bool? = nil,
             includeGridData: Bool? = nil,
-            ranges: [String]? = nil
+            ranges: [String]? = nil,
+            fields: String? = nil
         ) {
             self.commentsViewMode = commentsViewMode
             self.excludeTablesInBandedRanges = excludeTablesInBandedRanges
             self.includeGridData = includeGridData
             self.ranges = ranges
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSheetsContracts.API.Spreadsheets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetByDataFilterQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
