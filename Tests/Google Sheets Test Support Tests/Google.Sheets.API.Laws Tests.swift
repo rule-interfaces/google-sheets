@@ -27,3 +27,13 @@ extension `Google.Sheets.API.Laws Tests` {
         #expect(try Google.Sheets.API.Laws.reads(call))
     }
 }
+
+extension `Google.Sheets.API.Laws Tests` {
+    @Test
+    func `a call of each nested interface is read back by its own router`() throws {
+        #expect(try Google.Sheets.API.Spreadsheets.Laws.reads(.values(.get(.init(spreadsheetId: "s", range: "A1", .init())))))
+        #expect(try Google.Sheets.API.Spreadsheets.DeveloperMetadata.Laws.reads(.get(.init(spreadsheetId: "s", metadataId: 1, .init()))))
+        #expect(try Google.Sheets.API.Spreadsheets.Sheets.Laws.reads(.copyTo(.init(spreadsheetId: "s", sheetId: 7, .init(), .init(destinationSpreadsheetId: "t")))))
+        #expect(try Google.Sheets.API.Spreadsheets.Values.Laws.reads(.get(.init(spreadsheetId: "s", range: "A1", .init()))))
+    }
+}
