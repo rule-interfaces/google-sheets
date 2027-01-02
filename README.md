@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Google Sheets Generator" generate` writes the files in the `Generated` folders again, and `coverage` in its place lists what is missing.
+
 ## Products
 
 - `Google Sheets` (library)
