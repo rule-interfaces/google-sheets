@@ -27,7 +27,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"updatedCells":3}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"updatedCells":3}"#))
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let client =
@@ -48,7 +48,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer invented"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"values":[["Total",12.5,true]]}"#
             )
         }

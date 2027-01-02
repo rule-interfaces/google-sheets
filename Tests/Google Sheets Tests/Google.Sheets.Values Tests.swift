@@ -12,7 +12,7 @@ extension `Google.Sheets.Values Tests` {
     static func answering(_ status: HTTP.Status, _ body: String) -> Google.Sheets.Path {
         Google.Sheets.Path(
             Google.Sheets.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
