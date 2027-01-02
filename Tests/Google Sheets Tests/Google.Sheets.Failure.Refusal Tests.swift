@@ -51,3 +51,17 @@ extension `Google.Sheets.Failure.Refusal Tests` {
         #expect(try refusal.parse(&response) == failure)
     }
 }
+
+extension `Google.Sheets.Failure.Refusal Tests` {
+
+    @Test
+    func `a refusal inside a list keeps Google's explanation`() throws {
+        var response = HTTP.Router.Response(
+            status: .badRequest,
+            headers: [],
+            content: [Byte](utf8: #"[{"error": {"code": 400, "message": "Bad query.", "status": "INVALID_ARGUMENT"}}]"#)
+        )
+        let failure = try Google.Sheets.Failure.Refusal().parse(&response)
+        #expect(failure == .refused(.badRequest, .init(code: 400, message: "Bad query.", status: "INVALID_ARGUMENT")))
+    }
+}

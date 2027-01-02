@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -20,7 +22,7 @@ extension Google.Sheets {
         @Named("numberFormatSource")
         public var numberFormatSource: Google.Sheets.ScorecardChartSpec.NumberFormatSource?
         @Named("scaleFactor")
-        public var scaleFactor: Double?
+        public var scaleFactor: Google.ProtocolBuffers.Floating?
 
         @inline(never)
         public init(
@@ -31,7 +33,7 @@ extension Google.Sheets {
             keyValueData: Google.Sheets.ChartData? = nil,
             keyValueFormat: Google.Sheets.KeyValueFormat? = nil,
             numberFormatSource: Google.Sheets.ScorecardChartSpec.NumberFormatSource? = nil,
-            scaleFactor: Double? = nil
+            scaleFactor: Google.ProtocolBuffers.Floating? = nil
         ) {
             self.aggregateType = aggregateType
             self.baselineValueData = baselineValueData

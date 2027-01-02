@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -6,19 +8,19 @@ extension Google.Sheets {
     @Coded(keys: .snake, nulls: .omitted)
     public struct HistogramChartSpec: Hashable, Sendable, JSON.Coded {
         @Named("bucketSize")
-        public var bucketSize: Double?
+        public var bucketSize: Google.ProtocolBuffers.Floating?
         @Named("legendPosition")
         public var legendPosition: Google.Sheets.HistogramChartSpec.LegendPosition?
         @Named("outlierPercentile")
-        public var outlierPercentile: Double?
+        public var outlierPercentile: Google.ProtocolBuffers.Floating?
         public var series: [Google.Sheets.HistogramSeries]?
         @Named("showItemDividers")
         public var showItemDividers: Bool?
 
         public init(
-            bucketSize: Double? = nil,
+            bucketSize: Google.ProtocolBuffers.Floating? = nil,
             legendPosition: Google.Sheets.HistogramChartSpec.LegendPosition? = nil,
-            outlierPercentile: Double? = nil,
+            outlierPercentile: Google.ProtocolBuffers.Floating? = nil,
             series: [Google.Sheets.HistogramSeries]? = nil,
             showItemDividers: Bool? = nil
         ) {

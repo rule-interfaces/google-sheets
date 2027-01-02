@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -6,13 +8,17 @@ extension Google.Sheets {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ChartAxisViewWindowOptions: Hashable, Sendable, JSON.Coded {
         @Named("viewWindowMax")
-        public var viewWindowMax: Double?
+        public var viewWindowMax: Google.ProtocolBuffers.Floating?
         @Named("viewWindowMin")
-        public var viewWindowMin: Double?
+        public var viewWindowMin: Google.ProtocolBuffers.Floating?
         @Named("viewWindowMode")
         public var viewWindowMode: Google.Sheets.ChartAxisViewWindowOptions.ViewWindowMode?
 
-        public init(viewWindowMax: Double? = nil, viewWindowMin: Double? = nil, viewWindowMode: Google.Sheets.ChartAxisViewWindowOptions.ViewWindowMode? = nil) {
+        public init(
+            viewWindowMax: Google.ProtocolBuffers.Floating? = nil,
+            viewWindowMin: Google.ProtocolBuffers.Floating? = nil,
+            viewWindowMode: Google.Sheets.ChartAxisViewWindowOptions.ViewWindowMode? = nil
+        ) {
             self.viewWindowMax = viewWindowMax
             self.viewWindowMin = viewWindowMin
             self.viewWindowMode = viewWindowMode

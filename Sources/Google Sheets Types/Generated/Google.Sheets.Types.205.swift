@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -16,7 +18,7 @@ extension Google.Sheets {
         @Named("bubbleMinRadiusSize")
         public var bubbleMinRadiusSize: Int32?
         @Named("bubbleOpacity")
-        public var bubbleOpacity: Double?
+        public var bubbleOpacity: Google.ProtocolBuffers.Floating?
         @Named("bubbleSizes")
         public var bubbleSizes: Google.Sheets.ChartData?
         @Named("bubbleTextStyle")
@@ -35,7 +37,7 @@ extension Google.Sheets {
             bubbleLabels: Google.Sheets.ChartData? = nil,
             bubbleMaxRadiusSize: Int32? = nil,
             bubbleMinRadiusSize: Int32? = nil,
-            bubbleOpacity: Double? = nil,
+            bubbleOpacity: Google.ProtocolBuffers.Floating? = nil,
             bubbleSizes: Google.Sheets.ChartData? = nil,
             bubbleTextStyle: Google.Sheets.TextFormat? = nil,
             domain: Google.Sheets.ChartData? = nil,

@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -20,9 +22,9 @@ extension Google.Sheets {
         public var labels: Google.Sheets.ChartData?
         public var levels: Int32?
         @Named("maxValue")
-        public var maxValue: Double?
+        public var maxValue: Google.ProtocolBuffers.Floating?
         @Named("minValue")
-        public var minValue: Double?
+        public var minValue: Google.ProtocolBuffers.Floating?
         @Named("parentLabels")
         public var parentLabels: Google.Sheets.ChartData?
         @Named("sizeData")
@@ -40,8 +42,8 @@ extension Google.Sheets {
             hintedLevels: Int32? = nil,
             labels: Google.Sheets.ChartData? = nil,
             levels: Int32? = nil,
-            maxValue: Double? = nil,
-            minValue: Double? = nil,
+            maxValue: Google.ProtocolBuffers.Floating? = nil,
+            minValue: Google.ProtocolBuffers.Floating? = nil,
             parentLabels: Google.Sheets.ChartData? = nil,
             sizeData: Google.Sheets.ChartData? = nil,
             textFormat: Google.Sheets.TextFormat? = nil

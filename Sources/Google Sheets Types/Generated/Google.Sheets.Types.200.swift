@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -12,11 +14,11 @@ extension Google.Sheets {
         @Named("formulaValue")
         public var formulaValue: String?
         @Named("numberValue")
-        public var numberValue: Double?
+        public var numberValue: Google.ProtocolBuffers.Floating?
         @Named("stringValue")
         public var stringValue: String?
 
-        public init(boolValue: Bool? = nil, errorValue: Google.Sheets.ErrorValue? = nil, formulaValue: String? = nil, numberValue: Double? = nil, stringValue: String? = nil) {
+        public init(boolValue: Bool? = nil, errorValue: Google.Sheets.ErrorValue? = nil, formulaValue: String? = nil, numberValue: Google.ProtocolBuffers.Floating? = nil, stringValue: String? = nil) {
             self.boolValue = boolValue
             self.errorValue = errorValue
             self.formulaValue = formulaValue

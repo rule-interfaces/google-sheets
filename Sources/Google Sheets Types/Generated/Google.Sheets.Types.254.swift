@@ -1,3 +1,5 @@
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -5,9 +7,9 @@ extension Google.Sheets {
     @Coded(keys: .snake, nulls: .omitted)
     public struct PointStyle: Hashable, Sendable, JSON.Coded {
         public var shape: Google.Sheets.PointStyle.Shape?
-        public var size: Double?
+        public var size: Google.ProtocolBuffers.Floating?
 
-        public init(shape: Google.Sheets.PointStyle.Shape? = nil, size: Double? = nil) {
+        public init(shape: Google.Sheets.PointStyle.Shape? = nil, size: Google.ProtocolBuffers.Floating? = nil) {
             self.shape = shape
             self.size = size
         }

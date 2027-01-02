@@ -1,4 +1,6 @@
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -9,7 +11,7 @@ extension Google.Sheets {
         @Named("legendPosition")
         public var legendPosition: Google.Sheets.PieChartSpec.LegendPosition?
         @Named("pieHole")
-        public var pieHole: Double?
+        public var pieHole: Google.ProtocolBuffers.Floating?
         public var series: Google.Sheets.ChartData?
         @Named("threeDimensional")
         public var threeDimensional: Bool?
@@ -17,7 +19,7 @@ extension Google.Sheets {
         public init(
             domain: Google.Sheets.ChartData? = nil,
             legendPosition: Google.Sheets.PieChartSpec.LegendPosition? = nil,
-            pieHole: Double? = nil,
+            pieHole: Google.ProtocolBuffers.Floating? = nil,
             series: Google.Sheets.ChartData? = nil,
             threeDimensional: Bool? = nil
         ) {

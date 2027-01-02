@@ -2661,7 +2661,7 @@
           },
           "bubbleOpacity": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The opacity of the bubbles between 0 and 1.0. 0 is fully transparent and 1 is fully opaque."
           },
           "bubbleSizes": {
@@ -2962,12 +2962,12 @@
         "properties": {
           "viewWindowMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The maximum numeric value to be shown in this view window. If unset, will automatically determine a maximum value that looks good for the data."
           },
           "viewWindowMin": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The minimum numeric value to be shown in this view window. If unset, will automatically determine a minimum value that looks good for the data."
           },
           "viewWindowMode": {
@@ -3075,17 +3075,17 @@
         "properties": {
           "intervalSize": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The size of the buckets that are created. Must be positive."
           },
           "maxValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The maximum value at which items are placed into buckets. Values greater than the maximum are grouped into a single bucket. If omitted, it is determined by the maximum item value."
           },
           "minValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The minimum value at which items are placed into buckets. Values that are less than the minimum are grouped into a single bucket. If omitted, it is determined by the minimum item value."
           }
         },
@@ -3283,22 +3283,22 @@
         "properties": {
           "alpha": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0)."
           },
           "blue": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The amount of blue in the color as a value in the interval [0, 1]."
           },
           "green": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The amount of green in the color as a value in the interval [0, 1]."
           },
           "red": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "The amount of red in the color as a value in the interval [0, 1]."
           }
         },
@@ -4712,7 +4712,7 @@
           },
           "numberValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Represents a double value. Note: Dates, Times and DateTimes are represented as doubles in SERIAL_NUMBER format."
           },
           "stringValue": {
@@ -5080,7 +5080,7 @@
         "properties": {
           "bucketSize": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "By default the bucket size (the range of values stacked in a single column) is chosen automatically, but it may be overridden here. E.g., A bucket size of 1.5 results in buckets from 0 - 1.5, 1.5 - 3.0, etc. Cannot be negative. This field is optional."
           },
           "legendPosition": {
@@ -5098,7 +5098,7 @@
           },
           "outlierPercentile": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The outlier percentile is used to ensure that outliers do not adversely affect the calculation of bucket sizes. For example, setting an outlier percentile of 0.05 indicates that the top and bottom 5% of values when calculating buckets. The values are still included in the chart, they will be added to the first or last buckets instead of their own buckets. Must be between 0.0 and 0.5."
           },
           "series": {
@@ -5120,17 +5120,17 @@
         "properties": {
           "end": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The maximum value at which items are placed into buckets of constant size. Values above end are lumped into a single bucket. This field is optional."
           },
           "interval": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The size of the buckets that are created. Must be positive."
           },
           "start": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The minimum value at which items are placed into buckets of constant size. Values below start are lumped into a single bucket. This field is optional."
           }
         },
@@ -5268,7 +5268,7 @@
         "properties": {
           "convergenceThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "When iterative calculation is enabled and successive results differ by less than this threshold value, the calculation rounds stop."
           },
           "maxIterations": {
@@ -5667,7 +5667,7 @@
           },
           "pieHole": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The size of the hole in the pie chart."
           },
           "series": {
@@ -5980,7 +5980,7 @@
           },
           "size": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The point size. If empty, a default size is used."
           }
         },
@@ -6708,7 +6708,7 @@
           },
           "scaleFactor": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Value to scale scorecard key and baseline value. For example, a factor of 10 can be used to divide all values in the chart by 10. This field is optional."
           }
         },
@@ -7579,12 +7579,12 @@
           },
           "maxValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The maximum possible data value. Cells with values greater than this will have the same color as cells with this value. If not specified, defaults to the actual maximum value from color_data, or the maximum value from size_data if color_data is not specified."
           },
           "minValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The minimum possible data value. Cells with values less than this will have the same color as cells with this value. If not specified, defaults to the actual minimum value from color_data, or the minimum value from size_data if color_data is not specified."
           },
           "parentLabels": {
